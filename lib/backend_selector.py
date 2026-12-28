@@ -280,6 +280,10 @@ def publish(
         return {"mode": "manual", "message": message}
 
     if backend == "publora":
+        if kind == "post":
+            from .post_approval import require_approval
+
+            require_approval(draft_text, kwargs.get("scheduled_time"))
         # Local import so manual-tier users never need `requests` installed.
         from .publora_client import PubloraClient
 
